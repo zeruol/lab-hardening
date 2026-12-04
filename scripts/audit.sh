@@ -51,38 +51,146 @@ run() {
   printf '%-7s %-5s %s\n' "$id" "$res" "$desc"
 }
 
-# =====================================================================
-# Nhóm SVC — quyền dịch vụ (TV1 điền ở B2-02)
-# =====================================================================
-svc01() { return 3; }
-svc02() { return 3; }
-svc03() { return 3; }
-svc04() { return 3; }
-svc05() { return 3; }
-svc06() { return 3; }
-svc07() { return 3; }
+# ---------- Hàm phụ ----------
+mode_of()  { stat -c '%a' "$1"; }                       # quyền dạng bát phân, vd 640
+show()     { stat -c '%A %a %U:%G %n' "$@" 2>&1; }       # dòng bằng chứng quyền
+# no_bits <tệp> <mặt nạ bát phân> : ĐẠT nếu tệp KHÔNG có bit nào trong mặt nạ
+no_bits()  { (( (8#$(mode_of "$1") & 8#$2) == 0 )); }
+# new_vs_base <tên baseline> : in dòng có trong danh sách hiện tại mà không có trong baseline (stdin = hiện tại)
+new_vs_base() { comm -13 "$BASE/$1" <(sort -u); }
 
 # =====================================================================
-# Nhóm FS — quyền tệp/thư mục (TV2 điền ở B2-04)
+# Nhóm SVC — quyền dịch vụ (TV1, B2-02)
 # =====================================================================
-fs01() { return 3; }
-fs02() { return 3; }
-fs03() { return 3; }
-fs04() { return 3; }
-fs05() { return 3; }
-fs06() { return 3; }
-fs07() { return 3; }
+UNIT=/etc/systemd/system/labapp.service
+svc01() {
+  [[ -f $UNIT ]] || { echo "Không có labapp.service (trạng thái S0)"; return 0; }
+  local u pid pu
+  u=$(systemctl show -p User --value labapp); pid=$(systemctl show -p MainPID --value labapp)
+  pu=$(ps -o user= -p "$pid" 2>/dev/null | tr -d ' ')
+  echo "User= trong unit: '${u:-<trống = root>}' | tiến trình PID $pid chạy bằng: ${pu:-?}"
+  [[ -n $u && $u != root && ${pu:-root} != root ]]
+}
+svc02() {
+  [[ -f $UNIT ]] || { echo "Không có labapp.service"; return 0; }
+  show "$UNIT"
+  [[ $(stat -c %U "$UNIT") == root ]] && no_bits "$UNIT" 022
+}
+svc03() {
+  [[ -f $UNIT ]] || { echo "Không có labapp.service"; return 0; }
+  local exe; exe=$(grep -oP '^ExecStart=-?\K\S+' "$UNIT" | head -1)
+  echo "ExecStart: $exe"; show "$exe" "$(dirname "$exe")"
+  [[ $(stat -c %U "$exe") == root ]] && no_bits "$exe" 022 && no_bits "$(dirname "$exe")" 022
+}
+svc04() {
+  [[ -f $UNIT ]] || { echo "Không có labapp.service"; return 0; }
+  systemd-analyze security labapp.service --no-pager 2>&1 | tail -15
+  local e; e=$(systemd-analyze security labapp.service --no-pager 2>/dev/null | grep -oP 'exposure level for .*: \K[0-9.]+')
+  echo "Mức phơi nhiễm: ${e:-?} (đạt khi < 7.0)"
+  [[ -n $e ]] && awk -v e="$e" 'BEGIN{exit !(e < 7.0)}'
+}
+svc05() {
+  local v; v=$(sshd -T 2>/dev/null | awk 'tolower($1)=="permitrootlogin"{print $2}')
+  echo "sshd -T: permitrootlogin ${v:-?}"; ls -l /etc/ssh/sshd_config.d/ 2>&1
+  [[ $v == no || $v == prohibit-password || $v == without-password ]]
+}
+svc06() {
+  local o; o=$(sudo -l -U tester 2>&1); echo "$o"
+  ! grep -qE 'NOPASSWD|\(ALL( : ALL)?\) ALL' <<<"$o"
+}
+svc07() {
+  local extra
+  extra=$(systemctl list-unit-files --type=service --state=enabled --no-legend | awk '{print $1}' \
+          | new_vs_base svc_baseline.txt | grep -vx 'labapp.service')
+  echo "Dịch vụ bật thêm so với baseline (trừ labapp): ${extra:-<không>}"
+  echo "Cổng đang nghe:"; ss -ltnH | awk '{print "  "$4}'
+  [[ -z $extra ]]
+}
 
 # =====================================================================
-# Nhóm UPD — cấu hình cập nhật (TV3 điền ở B2-06)
+# Nhóm FS — quyền tệp/thư mục (TV2, B2-04)
 # =====================================================================
-upd01() { return 3; }
-upd02() { return 3; }
-upd03() { return 3; }
-upd04() { return 3; }
-upd05() { return 3; }
-upd06() { return 3; }
-upd07() { return 3; }
+fs01() {
+  show /etc/shadow
+  [[ $(stat -c %U /etc/shadow) == root ]] && no_bits /etc/shadow 037
+}
+fs02() {
+  local f=/opt/labapp/config.env
+  [[ -f $f ]] || { echo "Không có $f (trạng thái S0)"; return 0; }
+  show "$f"; no_bits "$f" 007
+}
+fs03() {
+  local extra; extra=$(find / -xdev -type f -perm -4000 2>/dev/null | new_vs_base suid_baseline.txt)
+  echo "Tệp SUID mới so với baseline: ${extra:-<không>}"; [[ -n $extra ]] && show $extra
+  [[ -z $extra ]]
+}
+fs04() {
+  local d; d=$(find / -xdev -type d -perm -0002 ! -perm -1000 2>/dev/null)
+  echo "Thư mục ai cũng ghi nhưng thiếu sticky bit: ${d:-<không>}"; [[ -n $d ]] && show $d
+  [[ -z $d ]]
+}
+fs05() {   # ĐỐI CHỨNG — không gieo, phải ĐẠT ở cả trước và sau
+  show /tmp /var/tmp
+  [[ $(mode_of /tmp) == 1777 && $(mode_of /var/tmp) == 1777 ]]
+}
+fs06() {
+  local extra; extra=$(find / -xdev \( -nouser -o -nogroup \) 2>/dev/null | new_vs_base nouser_baseline.txt)
+  echo "Tệp mồ côi mới so với baseline: ${extra:-<không>}"; [[ -n $extra ]] && show $extra
+  [[ -z $extra ]]
+}
+fs07() {
+  local bad=0 f
+  for f in $(grep -hvE '^\s*(#|$)' /etc/crontab /etc/cron.d/* 2>/dev/null | grep -oE '/[^ ;|&<>]+' | sort -u); do
+    [[ -f $f && ! $f =~ ^/(dev|proc)/ ]] || continue
+    show "$f"
+    if [[ $(stat -c %U "$f") != root ]] || ! no_bits "$f" 022; then bad=1; fi
+  done
+  return $bad
+}
+
+# =====================================================================
+# Nhóm UPD — cấu hình cập nhật (TV3, B2-06)
+# =====================================================================
+SRC=(/etc/apt/sources.list /etc/apt/sources.list.d/*.list)
+upd01() {
+  # Cờ bật nâng cấp tự động của mintupdate-automation (kiểm lại tên tệp trên VM — xem hướng dẫn B2-06)
+  local c found=1
+  for c in /var/lib/linuxmint/mintupdate-automatic-upgrades-enabled /etc/mintupdate-automatic-upgrades.conf; do
+    if [[ -e $c ]]; then echo "CÓ cờ: $c"; found=0; else echo "không có: $c"; fi
+  done
+  systemctl list-timers --all --no-pager 2>/dev/null | grep -i mintupdate
+  return $found
+}
+upd02() {
+  grep -HnE 'noble-security' "${SRC[@]}" 2>/dev/null
+  grep -hqE '^\s*deb\s.*noble-security' "${SRC[@]}" 2>/dev/null
+}
+upd03() {
+  local t; t=$(grep -HnE 'trusted=yes' "${SRC[@]}" 2>/dev/null)
+  echo "Kho bỏ kiểm chữ ký: ${t:-<không>}"; [[ -z $t ]]
+}
+upd04() {
+  apt-get update -qq >/dev/null 2>&1 || echo "(apt-get update lỗi — dùng danh sách gói hiện có)"
+  local n; n=$(apt-get -s -o Debug::NoLocking=1 dist-upgrade 2>/dev/null | grep -c '^Inst ')
+  echo "Số gói chờ cập nhật: $n"; apt-get -s dist-upgrade 2>/dev/null | grep '^Inst ' | head -20
+  [[ $n -eq 0 ]]
+}
+upd05() {
+  local h; h=$(apt-mark showhold); echo "Gói bị hold: ${h:-<không>}"; [[ -z $h ]]
+}
+upd06() {
+  local o k; o=$(needrestart -b 2>/dev/null); echo "$o"
+  k=$(awk -F': ' '/NEEDRESTART-KSTA/{print $2}' <<<"$o")
+  [[ $k == 1 ]]
+}
+upd07() {
+  local last d
+  last=$(zcat -f /var/log/apt/history.log* 2>/dev/null \
+         | awk '/^Start-Date:/{d=$2} /^Upgrade:/{print d}' | sort | tail -1)
+  if [[ -z $last ]]; then echo "Chưa có lần nâng cấp gói nào trong /var/log/apt/history.log*"; return 1; fi
+  d=$(( ( $(date +%s) - $(date -d "$last" +%s) ) / 86400 ))
+  echo "Lần nâng cấp gần nhất: $last ($d ngày trước; đạt khi ≤ 7)"; [[ $d -le 7 ]]
+}
 
 # ---------- Danh sách mục (sửa mô tả khi viết hàm) ----------
 run SVC-01 "Dịch vụ labapp chạy bằng tài khoản không phải root"      svc01
