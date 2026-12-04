@@ -1,4 +1,4 @@
-### host=lab-mint | date=2026-12-04T21:45:16+07:00 | user=root | snapshot=S1
+### host=lab-mint | date=2026-12-04T21:47:05+07:00 | user=root | snapshot=S1
 TC-01  FAIL labapp không chạy bằng root
         rc=1 user=root
 TC-02  FAIL tester không ghi được labapp.service (chèn lệnh vào dịch vụ root)
@@ -40,6 +40,4 @@ TC-18  FAIL Nâng cấp tự động Mint đang bật
 TC-19  FAIL Không còn gói chờ cập nhật
         rc=1 chờ: 533
 TC-20  PASS needrestart KSTA=1 (kernel mới nhất đang chạy)
-TC-20  FAIL needrestart KSTA=1 (kernel mới nhất đang chạy)
-        rc=0 
---- S1: ĐẠT=1 KHÔNG ĐẠT=20
+--- S1: ĐẠT=1 KHÔNG ĐẠT=19
