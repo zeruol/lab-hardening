@@ -1,0 +1,5 @@
+Dec 04 21:48:36 lab-mint kernel: piix4_smbus 0000:00:07.3: SMBus Host Controller not enabled!
+Dec 04 21:48:37 lab-mint systemd[1]: Failed to start casper-md5check.service - casper-md5check Verify Live ISO checksums.
+Dec 04 21:48:39 lab-mint lightdm[1404]: gkr-pam: couldn't unlock the login keyring.
+Dec 04 21:48:59 lab-mint lightdm[1536]: gkr-pam: unable to locate daemon control file
+Dec 04 21:49:01 lab-mint kernel: /dev/sr0: Can't open blockdev

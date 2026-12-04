@@ -1,0 +1,46 @@
+### host=lab-mint | date=2026-12-04T21:50:13+07:00 | user=root | sudo_from=labadmin | snapshot=S2 | kernel=7.0.0-44-generic
+LPE-01  PASS Không có capability nguy hiểm trên tệp thực thi
+        /usr/bin/ping cap_net_raw=ep
+        /usr/bin/mtr-packet cap_net_raw=ep
+        /usr/lib/x86_64-linux-gnu/gstreamer1.0/gstreamer-1.0/gst-ptp-helper cap_net_bind_service,cap_net_admin,cap_sys_nice=ep
+        Nguy hiểm: <không>
+LPE-02  PASS Thư mục trong PATH của root chỉ root ghi
+        secure_path: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin
+        drwxr-xr-x 755 root:root /usr/local/sbin
+        drwxr-xr-x 755 root:root /usr/local/bin
+        drwxr-xr-x 755 root:root /usr/sbin
+        drwxr-xr-x 755 root:root /usr/bin
+        drwxr-xr-x 755 root:root /sbin
+        drwxr-xr-x 755 root:root /bin
+LPE-03  PASS tester không thuộc nhóm tương đương root
+        Nhóm của tester: tester users
+        Nhóm nguy hiểm: <không>
+LPE-04  PASS Tệp danh tính/sudoers/cron chỉ root ghi
+        -rw-r--r-- 644 root:root /etc/passwd
+        -rw-r--r-- 644 root:root /etc/group
+        -rw-r----- 640 root:shadow /etc/shadow
+        -rw-r----- 640 root:shadow /etc/gshadow
+        -r--r----- 440 root:root /etc/sudoers
+        -r--r----- 440 root:root /etc/sudoers.d/0pwfeedback
+        -r--r----- 440 root:root /etc/sudoers.d/mintdrivers
+        -r--r----- 440 root:root /etc/sudoers.d/mintupdate
+        -r--r----- 440 root:root /etc/sudoers.d/README
+        -rw-r--r-- 644 root:root /etc/crontab
+        -rw-r--r-- 644 root:root /etc/cron.d/anacron
+        -rw-r--r-- 644 root:root /etc/cron.d/e2scrub_all
+        -rw-r--r-- 644 root:root /etc/cron.d/lab-backup
+LPE-05  PASS Không có SGID ngoài thư mục hệ thống
+        SGID ngoài thư mục hệ thống: <không>
+LPE-06  PASS Kernel/sudo/polkit/glibc/openssl không còn bản vá chờ
+        sudo 1.9.15p5-3ubuntu5.24.04.4
+        polkitd 124-2ubuntu1.24.04.4
+        pkexec 124-2ubuntu1.24.04.4
+        libc6 2.39-0ubuntu8.12
+        openssl 3.0.13-0ubuntu3.18
+        libssl3t64 3.0.13-0ubuntu3.18
+        kernel đang chạy: 7.0.0-44-generic
+        Bản vá còn chờ: <không>
+        NEEDRESTART-KCUR: 7.0.0-44-generic
+        NEEDRESTART-KEXP: 7.0.0-44-generic
+        NEEDRESTART-KSTA: 1
+--- S2: ĐẠT=6 KHÔNG ĐẠT=0 (tổng 6)
