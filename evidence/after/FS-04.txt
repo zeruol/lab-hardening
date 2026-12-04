@@ -1,0 +1,6 @@
+### host=lab-mint | date=2026-12-04T21:35:08+07:00 | user=root | sudo_from=labadmin | mode=after
+# FS-04 — Không có thư mục ai cũng ghi mà thiếu sticky bit
+
+Thư mục ai cũng ghi nhưng thiếu sticky bit: <không>
+
+=> KẾT QUẢ: PASS

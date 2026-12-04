@@ -1,0 +1,6 @@
+### host=lab-mint | date=2026-12-04T21:34:54+07:00 | user=root | sudo_from=labadmin | mode=after
+# FS-03 — Không có tệp SUID ngoài baseline
+
+Tệp SUID mới so với baseline: <không>
+
+=> KẾT QUẢ: PASS

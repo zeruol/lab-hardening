@@ -1,0 +1,16 @@
+### host=lab-mint | date=2026-12-04T21:34:53+07:00 | user=root | sudo_from=labadmin | mode=after
+# SVC-07 — Không có dịch vụ bật thêm ngoài baseline
+
+Dịch vụ bật thêm so với baseline (trừ labapp): <không>
+Cổng đang nghe:
+  127.0.0.54:53
+  127.0.0.53%lo:53
+  127.0.0.1:631
+  127.0.0.1:8080
+  0.0.0.0:80
+  0.0.0.0:22
+  [::]:80
+  [::]:22
+  [::1]:631
+
+=> KẾT QUẢ: PASS

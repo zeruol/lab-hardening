@@ -1,0 +1,9 @@
+### host=lab-mint | date=2026-12-04T21:35:31+07:00 | user=root | sudo_from=labadmin | mode=after
+# UPD-06 — Kernel đang chạy là bản mới nhất (needrestart KSTA=1)
+
+NEEDRESTART-VER: 3.6
+NEEDRESTART-KCUR: 7.0.0-44-generic
+NEEDRESTART-KEXP: 7.0.0-44-generic
+NEEDRESTART-KSTA: 1
+
+=> KẾT QUẢ: PASS

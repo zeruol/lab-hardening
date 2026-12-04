@@ -1,0 +1,25 @@
+### harden-fs | host=lab-mint | by=tv2
+@@ START 2026-12-04T20:52:51+07:00 labapp=active
++ chown root:shadow /etc/shadow
++ chmod 0640 /etc/shadow
++ chown root:labapp /opt/labapp/config.env
++ chmod 0640 /opt/labapp/config.env
++ chmod u-s /usr/local/bin/lab-find
++ rm -f /usr/local/bin/lab-find
++ groupadd -f labshare
++ chown root:labshare /srv/share
++ chmod 3770 /srv/share
++ chmod o-w /home/labadmin/.linuxmint
++ chmod o-w /home/labadmin/.linuxmint/mintupdate
++ chown root:root /srv/legacy-data/report.csv
++ chmod 0640 /srv/legacy-data/report.csv
++ chown root:root /usr/local/bin/lab-backup.sh
++ chmod 0750 /usr/local/bin/lab-backup.sh
+-rw-r----- 640 root:shadow /etc/shadow
+-rw-r----- 640 root:labapp /opt/labapp/config.env
+drwxrws--T 3770 root:labshare /srv/share
+-rw-r----- 640 root:root /srv/legacy-data/report.csv
+-rwxr-x--- 750 root:root /usr/local/bin/lab-backup.sh
+@@ END 2026-12-04T20:52:52+07:00 labapp=active
+health: labapp=active http=200
+[+] Xong harden-fs. Ghi 1 dòng vào changelog.md.

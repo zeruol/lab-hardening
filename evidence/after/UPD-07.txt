@@ -1,0 +1,6 @@
+### host=lab-mint | date=2026-12-04T21:35:32+07:00 | user=root | sudo_from=labadmin | mode=after
+# UPD-07 — Lần cập nhật gần nhất trong 7 ngày
+
+Lần nâng cấp gần nhất: 2026-12-04 (0 ngày trước; đạt khi ≤ 7)
+
+=> KẾT QUẢ: PASS

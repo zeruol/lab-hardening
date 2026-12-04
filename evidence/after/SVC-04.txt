@@ -1,0 +1,21 @@
+### host=lab-mint | date=2026-12-04T21:34:53+07:00 | user=root | sudo_from=labadmin | mode=after
+# SVC-04 — labapp có tùy chọn cô lập systemd (exposure < 7)
+
+✓ RestrictNamespaces=~cgroup                                  Service cannot create cgroup namespaces                                                             
+✓ RestrictNamespaces=~ipc                                     Service cannot create IPC namespaces                                                                
+✓ ProtectHostname=                                            Service cannot change system host/domainname                                                        
+✓ CapabilityBoundingSet=~CAP_(CHOWN|FSETID|SETFCAP)           Service cannot change file ownership/access mode/capabilities                                       
+✓ CapabilityBoundingSet=~CAP_SET(UID|GID|PCAP)                Service cannot change UID/GID identities/capabilities                                               
+✓ LockPersonality=                                            Service cannot change ABI personality                                                               
+✓ ProtectKernelTunables=                                      Service cannot alter kernel tunables (/proc/sys, …)                                                 
+✓ RestrictAddressFamilies=~AF_PACKET                          Service cannot allocate packet sockets                                                              
+✓ RestrictAddressFamilies=~AF_NETLINK                         Service cannot allocate netlink sockets                                                             
+✓ RestrictAddressFamilies=~…                                  Service cannot allocate exotic sockets                                                              
+✓ CapabilityBoundingSet=~CAP_MAC_*                            Service cannot adjust SMACK MAC                                                                     
+✓ RestrictSUIDSGID=                                           SUID/SGID file creation by service is restricted                                                    
+✗ UMask=                                                      Files created by service are group-readable by default                                                   0.1
+
+→ Overall exposure level for labapp.service: 1.4 OK 🙂
+Mức phơi nhiễm: 1.4 (đạt khi < 7.0)
+
+=> KẾT QUẢ: PASS

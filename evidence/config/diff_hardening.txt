@@ -1,0 +1,56 @@
+--- evidence/config/etc_apt_sources.list.d_official-package-repositories.list.orig	2026-12-04 13:46:43.804080295 +0700
++++ evidence/config/etc_apt_sources.list.d_official-package-repositories.list.hardened	2026-12-04 20:55:25.476926136 +0700
+@@ -6,4 +6,4 @@
+ deb http://archive.ubuntu.com/ubuntu noble-updates main restricted universe multiverse
+ deb http://archive.ubuntu.com/ubuntu noble-backports main restricted universe multiverse
+ 
+-# LAB-SEED deb http://security.ubuntu.com/ubuntu/ noble-security main restricted universe multiverse
++deb http://security.ubuntu.com/ubuntu/ noble-security main restricted universe multiverse
+--- evidence/config/etc_systemd_system_labapp.service.orig	2026-12-04 13:46:35.223039881 +0700
++++ evidence/config/etc_systemd_system_labapp.service.hardened	2026-12-04 20:42:12.534720698 +0700
+@@ -1,12 +1,43 @@
+ [Unit]
+-Description=LAB sample web app
++Description=LAB sample web app (hardened)
+ After=network.target
+ 
+ [Service]
+-User=root
++User=labapp
++Group=labapp
+ EnvironmentFile=-/opt/labapp/config.env
+ ExecStart=/opt/labapp/run.sh
+ Restart=on-failure
++UMask=0027
++# Cô lập hệ thống tệp
++ProtectSystem=strict
++ReadWritePaths=/var/log/labapp
++ProtectHome=yes
++PrivateTmp=yes
++PrivateDevices=yes
++# Không leo thang đặc quyền, không capability
++NoNewPrivileges=yes
++CapabilityBoundingSet=
++AmbientCapabilities=
++RestrictSUIDSGID=yes
++# Bảo vệ nhân và tiến trình khác
++ProtectKernelTunables=yes
++ProtectKernelModules=yes
++ProtectKernelLogs=yes
++ProtectControlGroups=yes
++ProtectClock=yes
++ProtectHostname=yes
++ProtectProc=invisible
++ProcSubset=pid
++# Giới hạn mạng và lời gọi hệ thống
++RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
++RestrictNamespaces=yes
++RestrictRealtime=yes
++LockPersonality=yes
++MemoryDenyWriteExecute=yes
++SystemCallArchitectures=native
++SystemCallFilter=@system-service
++SystemCallFilter=~@privileged
+ 
+ [Install]
+ WantedBy=multi-user.target

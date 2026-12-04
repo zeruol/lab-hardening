@@ -1,0 +1,8 @@
+### host=lab-mint | date=2026-12-04T21:34:53+07:00 | user=root | sudo_from=labadmin | mode=after
+# SVC-05 — SSH không cho root đăng nhập
+
+sshd -T: permitrootlogin no
+total 4
+-rw-r--r-- 1 root root 19 Dec  4 20:42 10-lab-hardening.conf
+
+=> KẾT QUẢ: PASS

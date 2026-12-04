@@ -1,0 +1,6 @@
+### host=lab-mint | date=2026-12-04T21:34:54+07:00 | user=root | sudo_from=labadmin | mode=after
+# FS-01 — /etc/shadow quyền 640 root:shadow
+
+-rw-r----- 640 root:shadow /etc/shadow
+
+=> KẾT QUẢ: PASS

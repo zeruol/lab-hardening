@@ -1,0 +1,6 @@
+### host=lab-mint | date=2026-12-04T21:34:54+07:00 | user=root | sudo_from=labadmin | mode=after
+# FS-02 — Tệp bí mật của labapp không cho others đọc
+
+-rw-r----- 640 root:labapp /opt/labapp/config.env
+
+=> KẾT QUẢ: PASS

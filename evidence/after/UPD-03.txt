@@ -1,0 +1,6 @@
+### host=lab-mint | date=2026-12-04T21:35:22+07:00 | user=root | sudo_from=labadmin | mode=after
+# UPD-03 — Không có kho [trusted=yes] bỏ kiểm chữ ký
+
+Kho bỏ kiểm chữ ký: <không>
+
+=> KẾT QUẢ: PASS

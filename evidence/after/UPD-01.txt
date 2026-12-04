@@ -1,0 +1,7 @@
+### host=lab-mint | date=2026-12-04T21:35:22+07:00 | user=root | sudo_from=labadmin | mode=after
+# UPD-01 — Cập nhật tự động của Mint được bật
+
+Có tệp cờ: /var/lib/linuxmint/mintupdate-automatic-upgrades-enabled
+mintupdate-automation-upgrade.timer: enabled
+
+=> KẾT QUẢ: PASS

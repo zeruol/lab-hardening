@@ -1,0 +1,5 @@
+-rw-r----- 640 root:shadow /etc/shadow
+-rw-r----- 640 root:labapp /opt/labapp/config.env
+drwxrws--T 3770 root:labshare /srv/share
+-rw-r----- 640 root:root /srv/legacy-data/report.csv
+-rwxr-x--- 750 root:root /usr/local/bin/lab-backup.sh

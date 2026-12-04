@@ -1,0 +1,6 @@
+### host=lab-mint | date=2026-12-04T21:35:09+07:00 | user=root | sudo_from=labadmin | mode=after
+# FS-06 — Không có tệp mồ côi (nouser/nogroup) ngoài baseline
+
+Tệp mồ côi mới so với baseline: <không>
+
+=> KẾT QUẢ: PASS
