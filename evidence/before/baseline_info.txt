@@ -1,0 +1,6 @@
+### host=lab-mint | date=2026-12-04T13:00:36+07:00 | user=root | sudo_from=labadmin | mode=baseline
+   0 /home/labadmin/lab-hardening/evidence/before/nouser_baseline.txt
+  19 /home/labadmin/lab-hardening/evidence/before/suid_baseline.txt
+  51 /home/labadmin/lab-hardening/evidence/before/svc_baseline.txt
+   1 /home/labadmin/lab-hardening/evidence/before/ww_baseline.txt
+  71 total
