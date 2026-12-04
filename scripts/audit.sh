@@ -52,8 +52,8 @@ run() {
 }
 
 # ---------- Hàm phụ ----------
-mode_of()  { stat -c '%a' "$1"; }                       # quyền dạng bát phân, vd 640
-show()     { stat -c '%A %a %U:%G %n' "$@" 2>&1; }       # dòng bằng chứng quyền
+mode_of()  { stat -L -c '%a' "$1"; }                    # quyền bát phân của tệp thật (theo symlink)
+show()     { stat -L -c '%A %a %U:%G %n' "$@" 2>&1; }    # dòng bằng chứng quyền (theo symlink)
 # no_bits <tệp> <mặt nạ bát phân> : ĐẠT nếu tệp KHÔNG có bit nào trong mặt nạ
 no_bits()  { (( (8#$(mode_of "$1") & 8#$2) == 0 )); }
 # new_vs_base <tên baseline> : in dòng có trong danh sách hiện tại mà không có trong baseline (stdin = hiện tại)
@@ -74,13 +74,13 @@ svc01() {
 svc02() {
   [[ -f $UNIT ]] || { echo "Không có labapp.service"; return 0; }
   show "$UNIT"
-  [[ $(stat -c %U "$UNIT") == root ]] && no_bits "$UNIT" 022
+  [[ $(stat -L -c %U "$UNIT") == root ]] && no_bits "$UNIT" 022
 }
 svc03() {
   [[ -f $UNIT ]] || { echo "Không có labapp.service"; return 0; }
   local exe; exe=$(grep -oP '^ExecStart=-?\K\S+' "$UNIT" | head -1)
   echo "ExecStart: $exe"; show "$exe" "$(dirname "$exe")"
-  [[ $(stat -c %U "$exe") == root ]] && no_bits "$exe" 022 && no_bits "$(dirname "$exe")" 022
+  [[ $(stat -L -c %U "$exe") == root ]] && no_bits "$exe" 022 && no_bits "$(dirname "$exe")" 022
 }
 svc04() {
   [[ -f $UNIT ]] || { echo "Không có labapp.service"; return 0; }
@@ -94,9 +94,13 @@ svc05() {
   echo "sshd -T: permitrootlogin ${v:-?}"; ls -l /etc/ssh/sshd_config.d/ 2>&1
   [[ $v == no || $v == prohibit-password || $v == without-password ]]
 }
+# Quyền NOPASSWD Mint cấp sẵn cho mọi user (công cụ hệ thống của Mint) — không tính là lỗi
+MINT_SUDO_OK='/usr/bin/mintdrivers-|/usr/bin/mint-refresh-cache|/usr/lib/linuxmint/'
 svc06() {
-  local o; o=$(sudo -l -U tester 2>&1); echo "$o"
-  ! grep -qE 'NOPASSWD|\(ALL( : ALL)?\) ALL' <<<"$o"
+  local o bad; o=$(sudo -l -U tester 2>&1); echo "$o"; echo
+  bad=$(grep -E 'NOPASSWD|\(ALL( : ALL)?\) ALL' <<<"$o" | grep -vE "$MINT_SUDO_OK")
+  echo "Quyền sudo vượt mức mặc định của Mint: ${bad:-<không>}"
+  [[ -z $bad ]]
 }
 svc07() {
   local extra
@@ -112,7 +116,7 @@ svc07() {
 # =====================================================================
 fs01() {
   show /etc/shadow
-  [[ $(stat -c %U /etc/shadow) == root ]] && no_bits /etc/shadow 037
+  [[ $(stat -L -c %U /etc/shadow) == root ]] && no_bits /etc/shadow 037
 }
 fs02() {
   local f=/opt/labapp/config.env
@@ -125,7 +129,9 @@ fs03() {
   [[ -z $extra ]]
 }
 fs04() {
-  local d; d=$(find / -xdev -type d -perm -0002 ! -perm -1000 2>/dev/null)
+  # Bỏ qua thư mục tạm bên trong /tmp, /var/tmp, /dev/shm (chính các thư mục này đã có sticky bit — xem FS-05)
+  local d; d=$(find / -xdev -type d -perm -0002 ! -perm -1000 \
+               ! -path '/tmp/*' ! -path '/var/tmp/*' ! -path '/dev/shm/*' 2>/dev/null)
   echo "Thư mục ai cũng ghi nhưng thiếu sticky bit: ${d:-<không>}"; [[ -n $d ]] && show $d
   [[ -z $d ]]
 }
@@ -143,7 +149,7 @@ fs07() {
   for f in $(grep -hvE '^\s*(#|$)' /etc/crontab /etc/cron.d/* 2>/dev/null | grep -oE '/[^ ;|&<>]+' | sort -u); do
     [[ -f $f && ! $f =~ ^/(dev|proc)/ ]] || continue
     show "$f"
-    if [[ $(stat -c %U "$f") != root ]] || ! no_bits "$f" 022; then bad=1; fi
+    if [[ $(stat -L -c %U "$f") != root ]] || ! no_bits "$f" 022; then bad=1; fi
   done
   return $bad
 }
@@ -153,13 +159,12 @@ fs07() {
 # =====================================================================
 SRC=(/etc/apt/sources.list /etc/apt/sources.list.d/*.list)
 upd01() {
-  # Cờ bật nâng cấp tự động của mintupdate-automation (kiểm lại tên tệp trên VM — xem hướng dẫn B2-06)
-  local c found=1
-  for c in /var/lib/linuxmint/mintupdate-automatic-upgrades-enabled /etc/mintupdate-automatic-upgrades.conf; do
-    if [[ -e $c ]]; then echo "CÓ cờ: $c"; found=0; else echo "không có: $c"; fi
-  done
-  systemctl list-timers --all --no-pager 2>/dev/null | grep -i mintupdate
-  return $found
+  # 'mintupdate-automation upgrade enable' tạo tệp cờ này + bật timer (đã xác nhận trên Mint 22.3)
+  local flag=/var/lib/linuxmint/mintupdate-automatic-upgrades-enabled t
+  t=$(systemctl is-enabled mintupdate-automation-upgrade.timer 2>/dev/null)
+  if [[ -e $flag ]]; then echo "Có tệp cờ: $flag"; else echo "Không có tệp cờ: $flag"; fi
+  echo "mintupdate-automation-upgrade.timer: ${t:-?}"
+  [[ -e $flag ]]
 }
 upd02() {
   grep -HnE 'noble-security' "${SRC[@]}" 2>/dev/null
