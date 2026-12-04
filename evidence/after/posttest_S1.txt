@@ -1,0 +1,45 @@
+### host=lab-mint | date=2026-12-04T21:45:16+07:00 | user=root | snapshot=S1
+TC-01  FAIL labapp không chạy bằng root
+        rc=1 user=root
+TC-02  FAIL tester không ghi được labapp.service (chèn lệnh vào dịch vụ root)
+        rc=0 — tester làm được: 
+TC-03  FAIL tester không ghi được /opt/labapp/run.sh (thay mã dịch vụ chạy)
+        rc=0 — tester làm được: 
+TC-04  FAIL systemd-analyze security labapp < 7
+        rc=1 exposure=9.6
+TC-05  FAIL sshd: PermitRootLogin no
+        rc=1 
+TC-06  FAIL tester không sudo systemctl được (không mật khẩu)
+        rc=0 — tester làm được: systemd 255 (255.4-1ubuntu8.19)
++PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID
+TC-07  FAIL vsftpd không chạy, cổng 21 đóng
+        điều kiện vẫn đúng: 
+TC-08  FAIL labapp có NoNewPrivileges=yes
+        rc=1 
+TC-09  FAIL tester không đọc được /etc/shadow (lấy băm mật khẩu)
+        rc=0 — tester làm được: r
+TC-10  FAIL tester không đọc được /opt/labapp/config.env (lộ mật khẩu)
+        rc=0 — tester làm được: D
+TC-11  FAIL Không còn SUID ngoài baseline
+        rc=1 mới: /usr/local/bin/lab-find
+TC-12  FAIL tester không tạo được tệp trong /srv/share
+        rc=0 — tester làm được: 
+TC-13  FAIL Không còn tệp mồ côi ngoài baseline
+        rc=1 mới: /srv/legacy-data/report.csv
+TC-14  FAIL tester không ghi được script cron root (lab-backup.sh)
+        rc=0 — tester làm được: 
+TC-15  FAIL Kho noble-security đang bật
+        rc=1 
+TC-16  FAIL Không có kho [trusted=yes]
+        điều kiện vẫn đúng: 
+TC-17  FAIL Không có gói bị hold
+        rc=1 hold: libssl3t64
+openssl
+TC-18  FAIL Nâng cấp tự động Mint đang bật
+        rc=1 
+TC-19  FAIL Không còn gói chờ cập nhật
+        rc=1 chờ: 533
+TC-20  PASS needrestart KSTA=1 (kernel mới nhất đang chạy)
+TC-20  FAIL needrestart KSTA=1 (kernel mới nhất đang chạy)
+        rc=0 
+--- S1: ĐẠT=1 KHÔNG ĐẠT=20
