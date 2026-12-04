@@ -13,3 +13,15 @@ Mô hình kẻ tấn công: tài khoản cục bộ không đặc quyền `teste
 Tổng posttest: S1 1/20 → S2 20/20. Lỗi đếm đôi của posttest (bản đầu) đã sửa ở commit 61ed901, S1 chạy lại (commit c76fdbb).
 
 Kiểm chứng do Claude thực hiện theo yêu cầu của nhóm; ảnh 1–3 dựng từ tệp bằng chứng trong kho (commit e75b8e1), ảnh 4–6 là ảnh chụp lúc thực hành.
+
+
+## Góc nhìn kẻ tấn công (bổ sung, chạy bằng tester)
+
+| Bằng chứng | Nội dung |
+|---|---|
+| 8_attacker_enum_S1_7duong.png | attacker-enum.sh S1: 7 đường leo thang lộ ra |
+| 9_poc_S1_euid0_root.png | poc-lpe.sh S1: lab-find -exec id = euid=0(root) |
+| 10, 11_attacker_enum_S2*.png | attacker-enum.sh S2: 0 đường; poc-lpe.sh S2 bị chặn |
+| 12_goc_nhin_ke_tan_cong_7_0.png | Bảng đối chiếu 7 → 0 (dựng từ 2 lần chạy) |
+
+Mô hình kẻ tấn công: tester (không sudo). PoC chỉ chạy trên S1, lệnh root duy nhất là `id`, không khai thác thật; snapshot S1 được khôi phục sau khi chụp.
