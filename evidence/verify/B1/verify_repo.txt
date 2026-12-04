@@ -1,0 +1,51 @@
+### Kiểm chứng Buổi 1 — 2026-12-04T13:18:09+07:00 — thực hiện từ bản clone GitHub (commit c60fde3)
+
+== B1-03: cấu trúc kho ==
+  .gitignore
+  AGENTS.md
+  README.md
+  changelog.md
+  evidence/after/.gitkeep
+  evidence/before/.gitkeep
+  evidence/before/SHA256SUMS_baseline
+  evidence/before/baseline_http.txt
+  evidence/before/baseline_info.txt
+  evidence/before/baseline_nginx.txt
+  evidence/before/lynis_before.txt
+  evidence/before/lynis_index.txt
+  evidence/before/nouser_baseline.txt
+  evidence/before/suid_baseline.txt
+  evidence/before/svc_baseline.txt
+  evidence/before/versions.txt
+  evidence/before/ww_baseline.txt
+  evidence/config/.gitkeep
+  report/.gitkeep
+  scripts/audit.sh
+  scripts/posttest.sh
+
+== B1-04: AGENTS.md có giới hạn IP + cấm tự chạy seed/harden ==
+4:- Chỉ được SSH tới **192.168.59.129** (VM `lab-mint`), user `tv2` hoặc `labadmin`. Không chạm bất kỳ máy/IP nào khác.
+5:- Trước mọi phiên, kiểm `test -f /etc/lab-vm-marker`. Không có tệp này → dừng, báo lại.
+17:- Tự chạy `seed.sh` hoặc `harden-*.sh` khi chưa có người duyệt PR và xác nhận trong chat.
+
+== B1-05: cú pháp + shellcheck ==
+  bash -n OK
+  shellcheck OK
+
+== B1-06: tệp mốc ==
+  versions.txt         15 dòng
+  baseline_http.txt    20 dòng
+  baseline_nginx.txt   1 dòng
+  lynis_index.txt      1 dòng
+  lynis_before.txt     847 dòng
+  HTTP 200: 20/20 ; nginx: active ; hardening_index=58
+
+== B1-07: toàn vẹn 4 danh sách chuẩn ==
+  ./nouser_baseline.txt: OK
+  ./suid_baseline.txt: OK
+  ./svc_baseline.txt: OK
+  ./ww_baseline.txt: OK
+  baseline_info.txt: OK
+  ### host=lab-mint | date=2026-12-04T13:00:36+07:00 | user=root | sudo_from=labadmin | mode=baseline
+     0 /home/labadmin/lab-hardening/evidence/before/nouser_baseline.txt
+    19 /home/labadmin/lab-hardening/evidence/before/suid_baseline.txt
