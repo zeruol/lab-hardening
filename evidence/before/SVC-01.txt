@@ -1,0 +1,6 @@
+### host=lab-mint | date=2026-12-04T13:58:12+07:00 | user=root | sudo_from=labadmin | mode=before
+# SVC-01 — Dịch vụ labapp chạy bằng tài khoản không phải root
+
+User= trong unit: 'root' | tiến trình PID 3132 chạy bằng: root
+
+=> KẾT QUẢ: FAIL

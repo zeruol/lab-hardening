@@ -1,0 +1,16 @@
+### host=lab-mint | date=2026-12-04T13:58:12+07:00 | user=root | sudo_from=labadmin | mode=before
+# SVC-06 — Tài khoản thường không được sudo systemctl
+
+Matching Defaults entries for tester on lab-mint:
+    env_reset, mail_badpass, secure_path=/usr/local/sbin\:/usr/local/bin\:/usr/sbin\:/usr/bin\:/sbin\:/bin\:/snap/bin, use_pty, pwfeedback
+
+User tester may run the following commands on lab-mint:
+    (root) NOPASSWD: /usr/bin/systemctl
+    (root) NOPASSWD: /usr/bin/mintdrivers-remove-live-media
+    (root) NOPASSWD: /usr/bin/mintdrivers-load-broadcom-modules
+    (root) NOPASSWD: /usr/bin/mint-refresh-cache
+    (root) NOPASSWD: /usr/lib/linuxmint/mintUpdate/dpkg_lock_check.sh
+
+Quyền sudo vượt mức mặc định của Mint:     (root) NOPASSWD: /usr/bin/systemctl
+
+=> KẾT QUẢ: FAIL

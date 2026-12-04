@@ -1,0 +1,8 @@
+### host=lab-mint | date=2026-12-04T13:58:12+07:00 | user=root | sudo_from=labadmin | mode=before
+# SVC-05 — SSH không cho root đăng nhập
+
+sshd -T: permitrootlogin yes
+total 4
+-rw-r--r-- 1 root root 20 Dec  4 13:46 00-lab-seed.conf
+
+=> KẾT QUẢ: FAIL

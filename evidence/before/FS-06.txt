@@ -1,0 +1,7 @@
+### host=lab-mint | date=2026-12-04T13:58:16+07:00 | user=root | sudo_from=labadmin | mode=before
+# FS-06 — Không có tệp mồ côi (nouser/nogroup) ngoài baseline
+
+Tệp mồ côi mới so với baseline: /srv/legacy-data/report.csv
+-rw-r--r-- 644 UNKNOWN:UNKNOWN /srv/legacy-data/report.csv
+
+=> KẾT QUẢ: FAIL

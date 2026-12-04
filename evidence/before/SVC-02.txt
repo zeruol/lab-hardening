@@ -1,0 +1,6 @@
+### host=lab-mint | date=2026-12-04T13:58:12+07:00 | user=root | sudo_from=labadmin | mode=before
+# SVC-02 — Tệp unit labapp.service chỉ root ghi được
+
+-rw-rw-rw- 666 root:root /etc/systemd/system/labapp.service
+
+=> KẾT QUẢ: FAIL

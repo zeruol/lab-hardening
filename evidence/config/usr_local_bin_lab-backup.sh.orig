@@ -1,0 +1,2 @@
+#!/bin/bash
+tar -czf /var/backups/labapp-$(date +%F).tgz /opt/labapp/www 2>/dev/null

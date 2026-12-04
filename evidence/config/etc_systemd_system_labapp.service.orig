@@ -1,0 +1,12 @@
+[Unit]
+Description=LAB sample web app
+After=network.target
+
+[Service]
+User=root
+EnvironmentFile=-/opt/labapp/config.env
+ExecStart=/opt/labapp/run.sh
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

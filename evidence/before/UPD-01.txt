@@ -1,0 +1,7 @@
+### host=lab-mint | date=2026-12-04T13:58:26+07:00 | user=root | sudo_from=labadmin | mode=before
+# UPD-01 — Cập nhật tự động của Mint được bật
+
+Không có tệp cờ: /var/lib/linuxmint/mintupdate-automatic-upgrades-enabled
+mintupdate-automation-upgrade.timer: disabled
+
+=> KẾT QUẢ: FAIL

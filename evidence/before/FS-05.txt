@@ -1,0 +1,7 @@
+### host=lab-mint | date=2026-12-04T13:58:16+07:00 | user=root | sudo_from=labadmin | mode=before
+# FS-05 — Đối chứng: /tmp, /var/tmp là 1777
+
+drwxrwxrwt 1777 root:root /tmp
+drwxrwxrwt 1777 root:root /var/tmp
+
+=> KẾT QUẢ: PASS

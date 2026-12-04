@@ -1,0 +1,7 @@
+### host=lab-mint | date=2026-12-04T13:58:13+07:00 | user=root | sudo_from=labadmin | mode=before
+# FS-03 — Không có tệp SUID ngoài baseline
+
+Tệp SUID mới so với baseline: /usr/local/bin/lab-find
+-rwsr-xr-x 4755 root:root /usr/local/bin/lab-find
+
+=> KẾT QUẢ: FAIL

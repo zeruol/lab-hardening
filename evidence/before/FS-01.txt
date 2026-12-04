@@ -1,0 +1,6 @@
+### host=lab-mint | date=2026-12-04T13:58:13+07:00 | user=root | sudo_from=labadmin | mode=before
+# FS-01 — /etc/shadow quyền 640 root:shadow
+
+-rw-r--r-- 644 root:shadow /etc/shadow
+
+=> KẾT QUẢ: FAIL

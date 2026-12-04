@@ -1,0 +1,11 @@
+### host=lab-mint | date=2026-12-04T13:58:16+07:00 | user=root | sudo_from=labadmin | mode=before
+# FS-04 — Không có thư mục ai cũng ghi mà thiếu sticky bit
+
+Thư mục ai cũng ghi nhưng thiếu sticky bit: /home/labadmin/.linuxmint
+/home/labadmin/.linuxmint/mintupdate
+/srv/share
+drwxrwxrwx 777 labadmin:labadmin /home/labadmin/.linuxmint
+drwxrwxrwx 777 labadmin:labadmin /home/labadmin/.linuxmint/mintupdate
+drwxrwxrwx 777 root:root /srv/share
+
+=> KẾT QUẢ: FAIL

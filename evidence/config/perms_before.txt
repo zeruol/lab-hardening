@@ -1,0 +1,42 @@
+### host=lab-mint | date=2026-12-04T13:58:45+07:00 | by=labadmin | trạng thái trước gia cố
+-rw-rw-rw- 666 root:root /etc/systemd/system/labapp.service
+-rwxrwxrwx 777 tester:tester /opt/labapp/run.sh
+-rw-r--r-- 644 root:root /etc/ssh/sshd_config.d/00-lab-seed.conf
+-r--r----- 440 root:root /etc/sudoers.d/90-lab-tester
+-rw-r--r-- 644 root:root /etc/vsftpd.conf
+-rw-r--r-- 644 root:root /etc/cron.d/lab-backup
+-rwxrwxrwx 777 root:root /usr/local/bin/lab-backup.sh
+-rw-r--r-- 644 root:root /etc/apt/sources.list.d/official-package-repositories.list
+-rw-r--r-- 644 root:root /etc/apt/sources.list.d/lab-local.list
+-rw-r--r-- 644 root:shadow /etc/shadow
+-rw-r--r-- 644 root:root /opt/labapp/config.env
+drwxr-xr-x 755 root:root /opt/labapp
+drwxr-xr-x 755 root:root /opt/labapp/www
+drwxr-xr-x 755 root:root /var/log/labapp
+-rwsr-xr-x 4755 root:root /usr/local/bin/lab-find
+drwxrwxrwx 777 root:root /srv/share
+-rw-r--r-- 644 UNKNOWN:UNKNOWN /srv/legacy-data/report.csv
+drwxrwxrwt 1777 root:root /tmp
+drwxrwxrwt 1777 root:root /var/tmp
+
+# sudo -l -U tester
+Matching Defaults entries for tester on lab-mint:
+    env_reset, mail_badpass, secure_path=/usr/local/sbin\:/usr/local/bin\:/usr/sbin\:/usr/bin\:/sbin\:/bin\:/snap/bin, use_pty, pwfeedback
+
+User tester may run the following commands on lab-mint:
+    (root) NOPASSWD: /usr/bin/systemctl
+    (root) NOPASSWD: /usr/bin/mintdrivers-remove-live-media
+    (root) NOPASSWD: /usr/bin/mintdrivers-load-broadcom-modules
+    (root) NOPASSWD: /usr/bin/mint-refresh-cache
+    (root) NOPASSWD: /usr/lib/linuxmint/mintUpdate/dpkg_lock_check.sh
+
+# sshd -T
+permitrootlogin yes
+passwordauthentication yes
+
+# dịch vụ
+enabled enabled
+
+# apt-mark showhold
+libssl3t64
+openssl

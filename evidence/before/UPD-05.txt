@@ -1,0 +1,7 @@
+### host=lab-mint | date=2026-12-04T13:58:44+07:00 | user=root | sudo_from=labadmin | mode=before
+# UPD-05 — Không có gói bị hold
+
+Gói bị hold: libssl3t64
+openssl
+
+=> KẾT QUẢ: FAIL

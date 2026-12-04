@@ -1,0 +1,59 @@
+### seed all | host=lab-mint | date=2026-12-04T13:46:35+07:00 | by=labadmin
+== SVC ==
++ mkdir -p /opt/labapp/www /var/log/labapp
++ chown tester:tester /opt/labapp/run.sh
++ chmod 0777 /opt/labapp/run.sh
++ chmod 0666 /etc/systemd/system/labapp.service
++ systemctl daemon-reload
++ systemctl enable --now labapp.service
+Created symlink /etc/systemd/system/multi-user.target.wants/labapp.service → /etc/systemd/system/labapp.service.
++ sshd -t
++ systemctl reload ssh
++ chmod 0440 /etc/sudoers.d/90-lab-tester
++ visudo -cf /etc/sudoers.d/90-lab-tester
+/etc/sudoers.d/90-lab-tester: parsed OK
++ apt-get install -y -qq vsftpd
+Preconfiguring packages ...
+Selecting previously unselected package vsftpd.
+(Reading database… (Reading database… 5%(Reading database… 10%(Reading database… 15%(Reading database… 20%(Reading database… 25%(Reading database… 30%(Reading database… 35%(Reading database… 40%(Reading database… 45%(Reading database… 50%(Reading database… 55%(Reading database… 60%(Reading database… 65%(Reading database… 70%(Reading database… 75%(Reading database… 80%(Reading database… 85%(Reading database… 90%(Reading database… 95%(Reading database… 100%(Reading database… 464782 files and directories currently installed.)
+Preparing to unpack …/vsftpd_3.0.5-0ubuntu3.1_amd64.deb…
+Unpacking vsftpd (3.0.5-0ubuntu3.1)…
+Setting up vsftpd (3.0.5-0ubuntu3.1)…
+Created symlink /etc/systemd/system/multi-user.target.wants/vsftpd.service → /usr/lib/systemd/system/vsftpd.service.
+Processing triggers for man-db (2.12.0-4build2)…
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
++ sed -i -E s/^#?anonymous_enable=.*/anonymous_enable=YES/ /etc/vsftpd.conf
++ systemctl enable vsftpd
+Synchronizing state of vsftpd.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable vsftpd
++ systemctl restart vsftpd
+== FS ==
++ chmod 0644 /etc/shadow
++ mkdir -p /opt/labapp
++ chmod 0644 /opt/labapp/config.env
++ cp /usr/bin/find /usr/local/bin/lab-find
++ chmod 4755 /usr/local/bin/lab-find
++ mkdir -p /srv/share
++ chmod 0777 /srv/share
++ mkdir -p /srv/legacy-data
++ chown 4242:4242 /srv/legacy-data/report.csv
++ chmod 0777 /usr/local/bin/lab-backup.sh
++ chmod 0644 /etc/cron.d/lab-backup
+== UPD ==
++ mintupdate-automation upgrade disable
++ sed -i -E s|^(deb .*noble-security.*)|# LAB-SEED \1| /etc/apt/sources.list.d/official-package-repositories.list
++ mkdir -p /srv/localrepo
++ apt-mark hold openssl libssl3t64
+openssl set on hold.
+libssl3t64 set on hold.
++ apt-get update -qq
+== Xong seed (all) ==

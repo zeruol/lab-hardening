@@ -1,0 +1,6 @@
+### host=lab-mint | date=2026-12-04T13:58:13+07:00 | user=root | sudo_from=labadmin | mode=before
+# FS-02 — Tệp bí mật của labapp không cho others đọc
+
+-rw-r--r-- 644 root:root /opt/labapp/config.env
+
+=> KẾT QUẢ: FAIL

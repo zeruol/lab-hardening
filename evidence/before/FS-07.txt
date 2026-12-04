@@ -1,0 +1,12 @@
+### host=lab-mint | date=2026-12-04T13:58:26+07:00 | user=root | sudo_from=labadmin | mode=before
+# FS-07 — Script do cron root chạy chỉ root ghi được
+
+-rwxr-xr-x 755 root:root /bin/sh
+-rwxr-xr-x 755 root:root /etc/init.d/anacron
+-rwxr-xr-x 755 root:root /sbin/e2scrub_all
+-rwxr-xr-x 755 root:root /usr/lib/x86_64-linux-gnu/e2fsprogs/e2scrub_all_cron
+-rwxrwxrwx 777 root:root /usr/local/bin/lab-backup.sh
+-rwxr-xr-x 755 root:root /usr/sbin/anacron
+-rwxr-xr-x 755 root:root /usr/sbin/invoke-rc.d
+
+=> KẾT QUẢ: FAIL

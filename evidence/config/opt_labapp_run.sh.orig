@@ -1,0 +1,4 @@
+#!/bin/bash
+echo "$(date -Is) labapp start uid=$(id -u)" >> /var/log/labapp/app.log
+cd /opt/labapp/www
+exec /usr/bin/python3 -m http.server 8080 --bind 127.0.0.1

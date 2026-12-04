@@ -1,0 +1,21 @@
+### host=lab-mint | date=2026-12-04T13:58:12+07:00 | user=root | sudo_from=labadmin | mode=before
+# SVC-04 — labapp có tùy chọn cô lập systemd (exposure < 7)
+
+✗ SystemCallFilter=~@cpu-emulation                            Service does not filter system calls                                         0.1
+✗ SystemCallFilter=~@debug                                    Service does not filter system calls                                         0.2
+✗ SystemCallFilter=~@module                                   Service does not filter system calls                                         0.2
+✗ SystemCallFilter=~@mount                                    Service does not filter system calls                                         0.2
+✗ SystemCallFilter=~@obsolete                                 Service does not filter system calls                                         0.1
+✗ SystemCallFilter=~@privileged                               Service does not filter system calls                                         0.2
+✗ SystemCallFilter=~@raw-io                                   Service does not filter system calls                                         0.2
+✗ SystemCallFilter=~@reboot                                   Service does not filter system calls                                         0.2
+✗ SystemCallFilter=~@resources                                Service does not filter system calls                                         0.2
+✗ SystemCallFilter=~@swap                                     Service does not filter system calls                                         0.2
+✗ IPAddressDeny=                                              Service does not define an IP address allow list                             0.2
+✓ NotifyAccess=                                               Service child processes cannot alter service state                      
+✗ UMask=                                                      Files created by service are world-readable by default                       0.1
+
+→ Overall exposure level for labapp.service: 9.6 UNSAFE 😨
+Mức phơi nhiễm: 9.6 (đạt khi < 7.0)
+
+=> KẾT QUẢ: FAIL

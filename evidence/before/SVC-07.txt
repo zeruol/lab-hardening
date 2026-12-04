@@ -1,0 +1,17 @@
+### host=lab-mint | date=2026-12-04T13:58:12+07:00 | user=root | sudo_from=labadmin | mode=before
+# SVC-07 — Không có dịch vụ bật thêm ngoài baseline
+
+Dịch vụ bật thêm so với baseline (trừ labapp): vsftpd.service
+Cổng đang nghe:
+  127.0.0.1:8080
+  127.0.0.53%lo:53
+  127.0.0.54:53
+  127.0.0.1:631
+  0.0.0.0:80
+  0.0.0.0:22
+  [::1]:631
+  [::]:80
+  *:21
+  [::]:22
+
+=> KẾT QUẢ: FAIL

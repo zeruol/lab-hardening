@@ -1,0 +1,6 @@
+### host=lab-mint | date=2026-12-04T13:58:26+07:00 | user=root | sudo_from=labadmin | mode=before
+# UPD-02 — Kho noble-security đang bật
+
+/etc/apt/sources.list.d/official-package-repositories.list:9:# LAB-SEED deb http://security.ubuntu.com/ubuntu/ noble-security main restricted universe multiverse
+
+=> KẾT QUẢ: FAIL

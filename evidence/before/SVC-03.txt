@@ -1,0 +1,8 @@
+### host=lab-mint | date=2026-12-04T13:58:12+07:00 | user=root | sudo_from=labadmin | mode=before
+# SVC-03 — Script ExecStart của labapp chỉ root ghi được
+
+ExecStart: /opt/labapp/run.sh
+-rwxrwxrwx 777 tester:tester /opt/labapp/run.sh
+drwxr-xr-x 755 root:root /opt/labapp
+
+=> KẾT QUẢ: FAIL
