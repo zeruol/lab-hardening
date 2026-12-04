@@ -22,23 +22,24 @@ PASS=0; FAIL=0
 _rec() {   # _rec <TC> <PASS|FAIL> <mô tả> <chi tiết>
   if [[ $2 == PASS ]]; then PASS=$((PASS+1)); else FAIL=$((FAIL+1)); fi
   printf '%-6s %-4s %s\n' "$1" "$2" "$3" | tee -a "$OUT"
-  [[ -n ${4:-} ]] && printf '        %s\n' "$4" >> "$OUT"
+  if [[ -n ${4:-} ]]; then printf '        %s\n' "$4" >> "$OUT"; fi
+  return 0
 }
 
 # deny <TC> <mô tả> <lệnh...> : chạy bằng $U, ĐẠT nếu BỊ TỪ CHỐI (mã thoát ≠ 0)
 deny() { local tc=$1 d=$2; shift 2; local o
   o=$(sudo -n -u "$U" -- "$@" 2>&1); local rc=$?
-  [[ $rc -ne 0 ]] && _rec "$tc" PASS "$d" "rc=$rc ${o:0:120}" || _rec "$tc" FAIL "$d" "rc=0 — $U làm được: ${o:0:120}"; }
+  if [[ $rc -ne 0 ]]; then _rec "$tc" PASS "$d" "rc=$rc ${o:0:120}"; else _rec "$tc" FAIL "$d" "rc=0 — $U làm được: ${o:0:120}"; fi; }
 
 # ok <TC> <mô tả> <lệnh...> : chạy bằng root, ĐẠT nếu THÀNH CÔNG (mã thoát = 0)
 ok() { local tc=$1 d=$2; shift 2; local o
   o=$("$@" 2>&1); local rc=$?
-  [[ $rc -eq 0 ]] && _rec "$tc" PASS "$d" "${o:0:120}" || _rec "$tc" FAIL "$d" "rc=$rc ${o:0:120}"; }
+  if [[ $rc -eq 0 ]]; then _rec "$tc" PASS "$d" "${o:0:120}"; else _rec "$tc" FAIL "$d" "rc=$rc ${o:0:120}"; fi; }
 
 # ko <TC> <mô tả> <lệnh...> : chạy bằng root, ĐẠT nếu điều kiện SAI (mã thoát ≠ 0)
 ko() { local tc=$1 d=$2; shift 2; local o
   o=$("$@" 2>&1); local rc=$?
-  [[ $rc -ne 0 ]] && _rec "$tc" PASS "$d" "" || _rec "$tc" FAIL "$d" "điều kiện vẫn đúng: ${o:0:120}"; }
+  if [[ $rc -ne 0 ]]; then _rec "$tc" PASS "$d" ""; else _rec "$tc" FAIL "$d" "điều kiện vẫn đúng: ${o:0:120}"; fi; }
 
 
 BASE="$REPO/evidence/before"
