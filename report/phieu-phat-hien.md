@@ -1,32 +1,33 @@
-# Phiếu phát hiện sai cấu hình — VM `lab-mint` (Linux Mint 22.3, snapshot S1-Misconfigured)
+# Phiếu phát hiện — nguy cơ leo thang đặc quyền cục bộ, VM `lab-mint` (Linux Mint 22.3, snapshot S1-Misconfigured)
 
 - Thời điểm rà soát: 04/12/2026, `sudo scripts/audit.sh before` (commit `1abd324`)
 - Kết quả tổng: **ĐẠT 3 / KHÔNG ĐẠT 18** trên 21 mục — 17 lỗi gieo cố ý đều bị phát hiện + 1 trạng thái thật (UPD-04) + 1 phát hiện phụ (FS-04, thư mục do Mint tạo)
 - Mỗi tệp bằng chứng `evidence/before/<MÃ>.txt` mở đầu bằng dòng `host | date | user`; toàn vẹn kiểm bằng `sha256sum -c evidence/before/SHA256SUMS`
+- Mô hình kẻ tấn công: tài khoản cục bộ không đặc quyền `tester`. Kết quả sau gia cố (S2): audit 21/21, posttest 20/20, lpe-check 6/6 — 7/7 đường leo thang đã đóng.
 - Thang mức độ: **Cao** = có thể dẫn tới chiếm quyền root hoặc lộ bí mật hệ thống · **Trung bình** = mở rộng bề mặt tấn công / làm yếu phòng thủ · **Thấp** = ảnh hưởng quản trị, khó khai thác trực tiếp
 
 ## Tóm tắt
 
-| Mã | Phát hiện | Mức độ | Người lập | Người kiểm |
-|---|---|---|---|---|
-| SVC-01 | labapp chạy bằng root | Cao | TV1 | TV3 |
-| SVC-02 | Tệp unit labapp.service quyền 666 | Cao | TV1 | TV3 |
-| SVC-03 | Script ExecStart 777, chủ sở hữu tester | Cao | TV1 | TV3 |
-| SVC-04 | labapp không cô lập, exposure 9.6 UNSAFE | Trung bình | TV1 | TV3 |
-| SVC-05 | SSH cho phép root đăng nhập | Trung bình | TV1 | TV3 |
-| SVC-06 | tester được `sudo systemctl` không mật khẩu | Cao | TV1 | TV3 |
-| SVC-07 | vsftpd bật, anonymous, nghe cổng 21 | Trung bình | TV1 | TV3 |
-| FS-01 | /etc/shadow quyền 644 | Cao | TV2 | TV1 |
-| FS-02 | config.env chứa mật khẩu, quyền 644 | Trung bình | TV2 | TV1 |
-| FS-03 | Tệp SUID lạ /usr/local/bin/lab-find | Cao | TV2 | TV1 |
-| FS-04 | /srv/share 777 không sticky; + 2 thư mục 777 của Mint trong /home | Trung bình | TV2 | TV1 |
-| FS-06 | Tệp mồ côi UID/GID 4242 | Thấp | TV2 | TV1 |
-| FS-07 | Script cron chạy bằng root nhưng 777 | Cao | TV2 | TV1 |
-| UPD-01 | Nâng cấp tự động của Mint đang tắt | Trung bình | TV3 | TV2 |
-| UPD-02 | Kho noble-security bị vô hiệu | Cao | TV3 | TV2 |
-| UPD-03 | Kho cục bộ `[trusted=yes]` bỏ kiểm chữ ký | Cao | TV3 | TV2 |
-| UPD-04 | 533 gói chờ cập nhật | Cao | TV3 | TV2 |
-| UPD-05 | openssl, libssl3t64 bị hold | Cao | TV3 | TV2 |
+| Mã | Phát hiện | Mức độ | Đường leo thang (báo cáo mục 5.1) | MITRE ATT&CK | Người lập | Người kiểm | S2 |
+|---|---|---|---|---|---|---|---|
+| SVC-01 | labapp chạy bằng root | Cao | khuếch đại 2, 3 | — | TV1 | TV3 | Đã khắc phục |
+| SVC-02 | Tệp unit labapp.service quyền 666 | Cao | 2 (trực tiếp) | T1543.002 | TV1 | TV3 | Đã khắc phục |
+| SVC-03 | Script ExecStart 777, chủ sở hữu tester | Cao | 3 (trực tiếp) | T1574 | TV1 | TV3 | Đã khắc phục |
+| SVC-04 | labapp không cô lập, exposure 9.6 UNSAFE | Trung bình | khuếch đại | — | TV1 | TV3 | Đã khắc phục |
+| SVC-05 | SSH cho phép root đăng nhập | Trung bình | ngoài phạm vi (từ xa) | T1078.003 | TV1 | TV3 | Đã khắc phục |
+| SVC-06 | tester được `sudo systemctl` không mật khẩu | Cao | 1 (trực tiếp) | T1548.003 | TV1 | TV3 | Đã khắc phục |
+| SVC-07 | vsftpd bật, anonymous, nghe cổng 21 | Trung bình | ngoài phạm vi (từ xa) | — | TV1 | TV3 | Đã khắc phục |
+| FS-01 | /etc/shadow quyền 644 | Cao | 6 (gián tiếp) | T1003.008 | TV2 | TV1 | Đã khắc phục |
+| FS-02 | config.env chứa mật khẩu, quyền 644 | Trung bình | lộ mật khẩu ứng dụng | T1552.001 | TV2 | TV1 | Đã khắc phục |
+| FS-03 | Tệp SUID lạ /usr/local/bin/lab-find | Cao | 4 (trực tiếp) | T1548.001 | TV2 | TV1 | Đã khắc phục |
+| FS-04 | /srv/share 777 không sticky; + 2 thư mục 777 của Mint trong /home | Trung bình | — | — | TV2 | TV1 | Đã khắc phục |
+| FS-06 | Tệp mồ côi UID/GID 4242 | Thấp | — | — | TV2 | TV1 | Đã khắc phục |
+| FS-07 | Script cron chạy bằng root nhưng 777 | Cao | 5 (trực tiếp) | T1053.003 | TV2 | TV1 | Đã khắc phục |
+| UPD-01 | Nâng cấp tự động của Mint đang tắt | Trung bình | 7 (gián tiếp) | T1068 | TV3 | TV2 | Đã khắc phục |
+| UPD-02 | Kho noble-security bị vô hiệu | Cao | 7 (gián tiếp) | T1068 | TV3 | TV2 | Đã khắc phục |
+| UPD-03 | Kho cục bộ `[trusted=yes]` bỏ kiểm chữ ký | Cao | 7 (gián tiếp) | T1195 | TV3 | TV2 | Đã khắc phục |
+| UPD-04 | 533 gói chờ cập nhật | Cao | 7 (gián tiếp) | T1068 | TV3 | TV2 | Đã khắc phục |
+| UPD-05 | openssl, libssl3t64 bị hold | Cao | 7 (gián tiếp) | T1068 | TV3 | TV2 | Đã khắc phục |
 
 Các mục ĐẠT ở S1: FS-05 (đối chứng /tmp, /var/tmp 1777), UPD-06 (KSTA=1), UPD-07 (lần nâng cấp gần nhất 0 ngày).
 
