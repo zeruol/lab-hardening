@@ -1,0 +1,19 @@
+# Tệp máy ảo — quá lớn, không đưa lên Git
+*.ova
+*.ovf
+*.vmdk
+*.vmem
+*.vmsn
+*.iso
+
+# Bí mật / khóa
+*.pem
+*.key
+id_*
+.env
+
+# Rác
+*.swp
+*~
+.DS_Store
+Thumbs.db
