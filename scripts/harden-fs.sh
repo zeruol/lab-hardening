@@ -28,6 +28,9 @@ fi
 x groupadd -f labshare
 x chown root:labshare /srv/share
 x chmod 3770 /srv/share
+# FS-04 (phát hiện phụ, không do seed): Update Manager của Mint tạo ~/.linuxmint, ~/.linuxmint/mintupdate quyền 777
+# → bỏ quyền ghi của others trên mọi thư mục ai cũng ghi mà thiếu sticky bit trong /home
+while IFS= read -r d; do x chmod o-w "$d"; done < <(find /home -xdev -type d -perm -0002 ! -perm -1000 2>/dev/null)
 
 # FS-06: gán chủ sở hữu hợp lệ cho tệp mồ côi
 x chown root:root /srv/legacy-data/report.csv
